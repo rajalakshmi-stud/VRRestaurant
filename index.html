@@ -1,0 +1,885 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VR மண் மணம் Restaurant</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf0;
+            color: #333;
+        }
+
+        /* BRAND LOGO */
+
+        .navbar {
+            background: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 3px 12px #00000012;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
+
+        .vr-logo {
+            font-size: 55px;
+            font-weight: 900;
+            letter-spacing: -8px;
+            padding-right: 18px;
+            border-right: 3px solid #27852b;
+        }
+
+        .letter-v {
+            color: #064b91;
+        }
+
+        .letter-r {
+            color: #27852b;
+        }
+
+        .brand-name h2 {
+            color: #064b91;
+            font-size: 28px;
+        }
+
+        .brand-name p {
+            color: #27852b;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* NAVIGATION */
+
+        .navbar ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .navbar ul a {
+            text-decoration: none;
+            color: #064b91;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .navbar ul a:hover {
+            color: #27852b;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 560px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px 20px;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.55),
+                    rgba(0, 0, 0, 0.55)
+                ),
+                url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero .welcome {
+            color: #ffd166;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-block;
+            background: #064b91;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #27852b;
+            transform: translateY(-3px);
+        }
+
+        /* COMMON SECTIONS */
+
+        .section {
+            padding: 65px 7%;
+            text-align: center;
+        }
+
+        .section h2 {
+            color: #064b91;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        /* ABOUT */
+
+        .about {
+            background: #fff1d6;
+        }
+
+        .about-box {
+            max-width: 900px;
+            margin: auto;
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        .about-box strong {
+            color: #27852b;
+        }
+
+        /* FOOD MENU */
+
+        .menu-section {
+            background: #fffaf0;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 2px solid #064b91;
+            color: #064b91;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #064b91;
+            color: white;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 13px 18px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            margin-bottom: 25px;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: #27852b;
+        }
+
+        .food-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .food-card {
+            background: white;
+            width: 280px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px #00000012;
+            border: 1px solid #eee2cb;
+            transition: 0.3s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 22px #00000020;
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            background: #eee0c5;
+        }
+
+        .food-card h3 {
+            color: #064b91;
+            font-size: 22px;
+            margin: 15px;
+        }
+
+        .food-card p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.6;
+            padding: 0 15px;
+            min-height: 48px;
+        }
+
+        .price {
+            color: #27852b;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 15px;
+        }
+
+        .order-btn {
+            margin-bottom: 20px;
+            padding: 10px 22px;
+            font-size: 14px;
+        }
+
+        .no-results {
+            display: none;
+            color: #777;
+            margin: 30px;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            background: #fff1d6;
+        }
+
+        .contact-box {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px #00000010;
+        }
+
+        .contact-box p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .contact-box input,
+        .contact-box textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+        }
+
+        .contact-box textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #064b91;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .footer h3 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .footer p {
+            margin: 7px 0;
+        }
+
+        .footer .footer-tamil {
+            color: #ffd166;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .vr-logo {
+                font-size: 45px;
+            }
+
+            .brand-name h2 {
+                font-size: 23px;
+            }
+
+            .navbar ul {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .navbar ul a {
+                font-size: 14px;
+            }
+
+            .hero {
+                min-height: 430px;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .section {
+                padding: 45px 20px;
+            }
+
+            .section h2 {
+                font-size: 28px;
+            }
+
+            .food-card {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .contact-box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="#home" class="brand">
+
+            <div class="vr-logo">
+                <span class="letter-v">V</span><span class="letter-r">R</span>
+            </div>
+
+            <div class="brand-name">
+                <h2>மண் மணம்</h2>
+                <p>Traditional Restaurant</p>
+            </div>
+
+        </a>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Our Menu</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- HOME -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="welcome">Welcome to VR மண் மணம்</p>
+
+            <h1>Authentic Tamil Traditional Foods</h1>
+
+            <p>
+                Taste the tradition of Tamil Nadu.
+                Experience the flavours of village cooking,
+                natural ingredients and traditional recipes.
+            </p>
+
+            <a href="#menu" class="btn">Explore Our Menu</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="section about" id="about">
+
+        <h2>Our Food, Our Tradition</h2>
+
+        <div class="about-box">
+
+            <p>
+                Welcome to <strong>VR மண் மணம் Restaurant</strong>,
+                where every dish brings the taste of Tamil tradition.
+            </p>
+
+            <p>
+                From soft idli and crispy dosa to traditional
+                banana leaf meals and village-style foods,
+                we celebrate the authentic flavours of Tamil Nadu.
+            </p>
+
+            <p>
+                Our goal is to bring the warmth of traditional
+                home cooking to every food lover.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MENU -->
+
+    <section class="section menu-section" id="menu">
+
+        <h2>Our Traditional Menu</h2>
+
+        <p class="section-description">
+            Explore our delicious traditional Tamil food collection.
+        </p>
+
+        <!-- FOOD FILTERS -->
+
+        <div class="filter-buttons">
+
+            <button class="filter-btn active" data-category="all">
+                All Foods
+            </button>
+
+            <button class="filter-btn" data-category="breakfast">
+                Breakfast
+            </button>
+
+            <button class="filter-btn" data-category="meals">
+                Meals
+            </button>
+
+            <button class="filter-btn" data-category="traditional">
+                Traditional
+            </button>
+
+            <button class="filter-btn" data-category="sweets">
+                Sweets
+            </button>
+
+        </div>
+
+        <!-- FOOD SEARCH -->
+
+        <input
+            type="text"
+            id="foodSearch"
+            class="search-box"
+            placeholder="Search your favourite food..."
+        >
+
+        <!-- FOOD CARDS -->
+
+        <div class="food-container" id="foodContainer">
+
+            <div class="food-card" data-category="breakfast">
+
+                <img
+                    src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80"
+                    alt="Traditional Idli">
+
+                <h3>Traditional Idli</h3>
+
+                <p>Soft idli with chutney and sambar.</p>
+
+                <div class="price">₹40</div>
+
+                <button class="btn order-btn" data-food="Traditional Idli">
+                    Order Now
+                </button>
+
+            </div>
+
+
+            <div class="food-card" data-category="breakfast">
+
+                <img
+                    src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=600&q=80"
+                    alt="Traditional Dosa">
+
+                <h3>Golden Dosa</h3>
+
+                <p>Crispy dosa made with traditional batter.</p>
+
+                <div class="price">₹60</div>
+
+                <button class="btn order-btn" data-food="Golden Dosa">
+                    Order Now
+                </button>
+
+            </div>
+
+
+            <div class="food-card" data-category="breakfast">
+
+                <img
+                    src="https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=600&q=80"
+                    alt="Ven Pongal">
+
+                <h3>Ven Pongal</h3>
+
+                <p>Rice and lentil pongal with pepper and ghee.</p>
+
+                <div class="price">₹50</div>
+
+                <button class="btn order-btn" data-food="Ven Pongal">
+                    Order Now
+                </button>
+
+            </div>
+
+
+            <div class="food-card" data-category="meals">
+
+                <img
+                    src="https://images.unsplash.com/photo-1630409346824-4f0e7b080087?auto=format&fit=crop&w=600&q=80"
+                    alt="Banana Leaf Meals">
+
+                <h3>Banana Leaf Meals</h3>
+
+                <p>Rice, sambar, rasam and traditional sides.</p>
+
+                <div class="price">₹120</div>
+
+                <button class="btn order-btn" data-food="Banana Leaf Meals">
+                    Order Now
+                </button>
+
+            </div>
+
+
+            <div class="food-card" data-category="traditional">
+
+                <img
+                    src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80"
+                    alt="Traditional Kambu Koozh">
+
+                <h3>Kambu Koozh</h3>
+
+                <p>Traditional pearl millet village-style food.</p>
+
+                <div class="price">₹35</div>
+
+                <button class="btn order-btn" data-food="Kambu Koozh">
+                    Order Now
+                </button>
+
+            </div>
+
+
+            <div class="food-card" data-category="traditional">
+
+                <img
+                    src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80"
+                    alt="Ragi Kali">
+
+                <h3>Ragi Kali</h3>
+
+                <p>Traditional finger millet dish with curry.</p>
+
+                <div class="price">₹60</div>
+
+                <button class="btn order-btn" data-food="Ragi Kali">
+                    Order Now
+                </button>
+
+            </div>
+
+
+            <div class="food-card" data-category="sweets">
+
+                <img
+                    src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80"
+                    alt="Sakkarai Pongal">
+
+                <h3>Sakkarai Pongal</h3>
+
+                <p>Sweet pongal with jaggery and ghee.</p>
+
+                <div class="price">₹50</div>
+
+                <button class="btn order-btn" data-food="Sakkarai Pongal">
+                    Order Now
+                </button>
+
+            </div>
+
+
+            <div class="food-card" data-category="sweets">
+
+                <img
+                    src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80"
+                    alt="Traditional Adhirasam">
+
+                <h3>Adhirasam</h3>
+
+                <p>A delicious traditional Tamil sweet.</p>
+
+                <div class="price">₹30</div>
+
+                <button class="btn order-btn" data-food="Adhirasam">
+                    Order Now
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="no-results" id="noResults">
+            No food found. Please try another name.
+        </p>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="section contact" id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p class="section-description">
+            We would love to hear from you!
+        </p>
+
+        <div class="contact-box">
+
+            <p>
+                <strong>VR மண் மணம் Restaurant</strong>
+            </p>
+
+            <p>
+                Traditional Food • Timeless Taste
+            </p>
+
+            <form id="contactForm">
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Your Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="customerEmail"
+                    placeholder="Your Email"
+                    required
+                >
+
+                <textarea
+                    id="customerMessage"
+                    placeholder="Your Message"
+                    required
+                ></textarea>
+
+                <button type="submit" class="btn">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <h3>VR மண் மணம் Restaurant</h3>
+
+        <p class="footer-tamil">
+            பாரம்பரிய உணவு • இனிய சுவை
+        </p>
+
+        <p>Traditional Food • Timeless Taste</p>
+
+        <p>© 2026 VR மண் மணம் Restaurant</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // FOOD FILTER
+
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const foodCards = document.querySelectorAll(".food-card");
+        const foodSearch = document.getElementById("foodSearch");
+        const noResults = document.getElementById("noResults");
+
+        let selectedCategory = "all";
+
+        function filterFoods() {
+
+            const searchText = foodSearch.value.toLowerCase();
+            let visibleCount = 0;
+
+            foodCards.forEach(function(card) {
+
+                const category = card.dataset.category;
+                const foodName = card.innerText.toLowerCase();
+
+                const categoryMatch =
+                    selectedCategory === "all" ||
+                    category === selectedCategory;
+
+                const searchMatch =
+                    foodName.includes(searchText);
+
+                if (categoryMatch && searchMatch) {
+                    card.style.display = "block";
+                    visibleCount++;
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+
+            noResults.style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+
+        filterButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                filterButtons.forEach(function(btn) {
+                    btn.classList.remove("active");
+                });
+
+                button.classList.add("active");
+
+                selectedCategory = button.dataset.category;
+
+                filterFoods();
+
+            });
+
+        });
+
+        foodSearch.addEventListener("input", filterFoods);
+
+
+        // ORDER BUTTONS - DEMO
+
+        document.querySelectorAll(".order-btn").forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                const foodName = button.dataset.food;
+
+                alert(
+                    "You selected " + foodName +
+                    ". This is a demo website. Online ordering is not connected yet."
+                );
+
+            });
+
+        });
+
+
+        // CONTACT FORM - DEMO
+
+        document.getElementById("contactForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            alert(
+                "Thank you for contacting VR மண் மணம் Restaurant! " +
+                "This is a demo form. Your message has not been sent."
+            );
+
+            this.reset();
+
+        });
+
+    </script>
+
+</body>
+</html>
